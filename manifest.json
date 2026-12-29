@@ -1,6 +1,6 @@
 {
-  "name": "My Bookshelf",
-  "short_name": "Bookshelf",
+  "name": "Personal Library",
+  "short_name": "Personal Library",
   "description": "Your personal offline bookshelf for PDFs, notes, and study files.",
   "start_url": "./",
   "scope": "./",
