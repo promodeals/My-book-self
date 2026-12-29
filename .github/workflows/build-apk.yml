@@ -13,8 +13,9 @@ on:
       - 'bookshelf-background.jpg'
       - 'app-icon.svg'
       - 'splash.jpg'
-      - 'Yamate Screenshot_20261010-191020_1.png'
+      - 'app/src/main/file_0000000005e49211a5a4d9702fa4a43a.png'
       - 'file_000000001de48208b34c3688a68867bb.png'
+      - 'app/src/main/file_0000000005e49211a5a4d9702fa4a43a.png'
       - 'launcher-icon.jpg'
       - 'maxresdefault-4-1024x576.jpg.webp'
       - 'android-custom/**'
@@ -46,7 +47,7 @@ jobs:
           import cairosvg
           from PIL import Image
           import io
-          src = Image.open("Yamate Screenshot_20261010-191020_1.png").convert("RGBA")
+          src = Image.open("app/src/main/file_0000000005e49211a5a4d9702fa4a43a.png").convert("RGBA")
           src.thumbnail((512, 512), Image.Resampling.LANCZOS)
           canvas = Image.new("RGBA", (512, 512), (255,255,255,255))
           canvas.alpha_composite(src, ((512-src.width)//2, (512-src.height)//2))
@@ -110,7 +111,7 @@ jobs:
           else:
               print("GitHub update checker already present.")
           PY
-          cp "Yamate Screenshot_20261010-191020_1.png" www/Screenshot_20261010-191020_1.png
+          cp "app/src/main/file_0000000005e49211a5a4d9702fa4a43a.png" www/Screenshot_20261010-191020_1.png
           cp app-icon.svg www/
           if [ -f splash.jpg ]; then cp splash.jpg www/; fi
           mkdir -p www/pdfjs
@@ -190,12 +191,12 @@ jobs:
               out.write('<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#002B1029"/></shape>\n')
           print("Disabled the launch-screen logo only; launcher icon remains unchanged.")
           PY
-          # Use the provided monochrome Yamete kudasai image for Android launcher icons in every density.
+          # Use the exact uploaded Personal Library image from app/src/main for Android launcher icons in every density.
           python3 - <<'PY'
           import cairosvg
           from PIL import Image
           import io, os, xml.etree.ElementTree as ET
-          source = Image.open("Yamate Screenshot_20261010-191020_1.png").convert("RGBA")
+          source = Image.open("app/src/main/file_0000000005e49211a5a4d9702fa4a43a.png").convert("RGBA")
           # Trim the large white screenshot margins so the artwork fills the phone icon.
           rgb = source.convert("RGB")
           import PIL.ImageChops as ImageChops
@@ -251,7 +252,7 @@ jobs:
           app.set(ns + "icon", "@mipmap/ic_launcher")
           app.set(ns + "roundIcon", "@mipmap/ic_launcher_round")
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
-          print("Installed custom My Bookshelf launcher icons.")
+          print("Installed the uploaded Personal Library launcher icon.")
           PY
           mkdir -p android/app/src/main/java/com/promodeals/mybookshelf/updated
           cp android-custom/FileSharePlugin.java android-custom/MainActivity.java android/app/src/main/java/com/promodeals/mybookshelf/updated/
