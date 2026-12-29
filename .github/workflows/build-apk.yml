@@ -1,4 +1,4 @@
-name: Build My Bookshelf APK
+name: Build Personal Library APK
 
 permissions:
   contents: write
@@ -135,7 +135,7 @@ jobs:
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.promodeals.mybookshelf.updated",
-            "appName": "My Bookshelf",
+            "appName": "Personal Library",
             "webDir": "www",
             "bundledWebRuntime": false,
             "server": {
@@ -305,9 +305,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: My Bookshelf v1.0.${{ github.run_number }}
+          name: Personal Library v1.0.${{ github.run_number }}
           body: |
-            Automated My Bookshelf APK build.
+            Automated Personal Library APK build.
             Download the APK asset below and install it on your Android device.
           files: android/app/build/outputs/apk/debug/app-debug.apk
           make_latest: true
